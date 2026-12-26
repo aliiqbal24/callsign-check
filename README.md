@@ -6,7 +6,7 @@
 
 **Compare two AnomaPay Pay Addresses by keyboard, pasted text or QR image.** Callsign announces a short result through a status region. A person using a screen reader can compare the full strings without listening to each character.
 
-Built for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon), AnomaPay track. [Watch the 45-second pitch](https://aliiqbal24.github.io/callsign-check/pitch.mp4) · [Read the captions](public/pitch.srt)
+Built for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon), AnomaPay track. [Watch the 45-second pitch](https://aliiqbal24.github.io/callsign-check/pitch.mp4) · [Read the transcript](public/transcript.md) · [Captions](public/pitch.srt)
 
 ## Try it
 
