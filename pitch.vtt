@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.170 --> 00:00:01.855
+91 characters match.
+
+00:00:01.890 --> 00:00:03.337
+Could you hear what happens next?
+
+00:00:03.527 --> 00:00:05.212
+Maya emails an invoice.
+
+00:00:05.247 --> 00:00:07.412
+She also sends her AnomaPay QR code
+
+00:00:07.447 --> 00:00:09.067
+through your usual chat.
+
+00:00:09.260 --> 00:00:10.875
+With a screen reader, comparing both
+
+00:00:10.910 --> 00:00:13.803
+could mean listening to 368 characters.
+
+00:00:13.993 --> 00:00:15.538
+Try it in Callsign.
+
+00:00:15.573 --> 00:00:17.508
+Paste the invoice address.
+
+00:00:17.543 --> 00:00:19.203
+Open Maya’s QR code.
+
+00:00:19.393 --> 00:00:21.908
+Both pass Anoma’s SDK format check.
+
+00:00:21.943 --> 00:00:23.378
+The screen reader status?
+
+00:00:23.413 --> 00:00:24.470
+Addresses differ.
+
+00:00:24.650 --> 00:00:27.335
+You call Maya, and she corrects the invoice.
+
+00:00:27.370 --> 00:00:29.085
+Press Enter to try it.
+
+00:00:29.120 --> 00:00:30.230
+Exact match.
+
+00:00:30.460 --> 00:00:32.255
+You still need to confirm the person,
+
+00:00:32.290 --> 00:00:34.115
+the token, and the network.
+
+00:00:34.360 --> 00:00:37.075
+AnomaPay shields internal transfers.
+
+00:00:37.110 --> 00:00:39.970
+Anyone reading the invoice can still see Maya’s name.
+
+00:00:40.210 --> 00:00:42.345
+Press Escape to clear both copies.
+
+00:00:42.380 --> 00:00:43.295
+No wallet.
+
+00:00:43.330 --> 00:00:44.340
+No uploads.

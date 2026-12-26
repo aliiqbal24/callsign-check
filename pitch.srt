@@ -1,79 +1,91 @@
 1
-00:00:00,280 --> 00:00:03,855
-Imagine a screen reader reading this entire payment address out loud.
+00:00:00,170 --> 00:00:01,855
+91 characters match.
 
 2
-00:00:03,900 --> 00:00:04,800
-Twice.
+00:00:01,890 --> 00:00:03,337
+Could you hear what happens next?
 
 3
-00:00:05,350 --> 00:00:07,885
-Callsign compares two AnomaPay addresses
+00:00:03,527 --> 00:00:05,212
+Maya emails an invoice.
 
 4
-00:00:07,930 --> 00:00:09,580
-without reading either one aloud.
+00:00:05,247 --> 00:00:07,412
+She also sends her AnomaPay QR code
 
 5
-00:00:10,350 --> 00:00:11,525
-Start with a request.
+00:00:07,447 --> 00:00:09,067
+through your usual chat.
 
 6
-00:00:11,570 --> 00:00:13,925
-Then get a second copy from someone you trust,
+00:00:09,260 --> 00:00:10,875
+With a screen reader, comparing both
 
 7
-00:00:13,970 --> 00:00:15,260
-through a different channel.
+00:00:10,910 --> 00:00:13,803
+could mean listening to 368 characters.
 
 8
-00:00:16,090 --> 00:00:18,425
-Paste the text, or open a QR image.
+00:00:13,993 --> 00:00:15,538
+Try it in Callsign.
 
 9
-00:00:18,470 --> 00:00:20,420
-Everything stays on this device.
+00:00:15,573 --> 00:00:17,508
+Paste the invoice address.
 
 10
-00:00:21,090 --> 00:00:23,485
-Both samples pass the SDK format check.
+00:00:17,543 --> 00:00:19,203
+Open Maya’s QR code.
 
 11
-00:00:23,530 --> 00:00:25,525
-But the two addresses are different.
+00:00:19,393 --> 00:00:21,908
+Both pass Anoma’s SDK format check.
 
 12
-00:00:25,570 --> 00:00:27,015
-Stop and ask why.
+00:00:21,943 --> 00:00:23,378
+The screen reader status?
 
 13
-00:00:27,710 --> 00:00:29,445
-Let’s check the corrected request.
+00:00:23,413 --> 00:00:24,470
+Addresses differ.
 
 14
-00:00:29,490 --> 00:00:31,340
-Now every character matches.
+00:00:24,650 --> 00:00:27,335
+You call Maya, and she corrects the invoice.
 
 15
-00:00:31,790 --> 00:00:33,555
-A match tells you the copies agree.
+00:00:27,370 --> 00:00:29,085
+Press Enter to try it.
 
 16
-00:00:33,600 --> 00:00:35,525
-Confirm the person and the token,
+00:00:29,120 --> 00:00:30,230
+Exact match.
 
 17
-00:00:35,570 --> 00:00:36,865
-and check the network,
+00:00:30,460 --> 00:00:32,255
+You still need to confirm the person,
 
 18
-00:00:36,910 --> 00:00:38,575
-like BNB Smart Chain.
+00:00:32,290 --> 00:00:34,115
+the token, and the network.
 
 19
-00:00:39,220 --> 00:00:41,205
-No wallet. No transfer.
+00:00:34,360 --> 00:00:37,075
+AnomaPay shields internal transfers.
 
 20
-00:00:41,250 --> 00:00:44,095
-Just a private, accessible check before you pay.
+00:00:37,110 --> 00:00:39,970
+Anyone reading the invoice can still see Maya’s name.
+
+21
+00:00:40,210 --> 00:00:42,345
+Press Escape to clear both copies.
+
+22
+00:00:42,380 --> 00:00:43,295
+No wallet.
+
+23
+00:00:43,330 --> 00:00:44,340
+No uploads.
