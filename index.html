@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Compare two AnomaPay Pay Addresses in this browser, by keyboard, text or QR. No wallet needed.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Callsign · AnomaPay address check</title>
+<link rel="icon" href="./signal.svg">
+</head>
+<body>
+<a href="#workspace" class="skip">Skip to address inputs</a>
+<header>
+<div class="brand"><img src="./signal.svg" alt="" width="44" height="44">Callsign</div>
+<div class="actions"><span class="privacy"><i></i> Local only</span><button id="contrast" aria-pressed="false">High contrast</button><button id="clear">Clear all</button></div>
+</header>
+<main>
+<section class="intro" aria-labelledby="question">
+<div><span class="kicker">AnomaPay &nbsp; / &nbsp; Address check</span>
+<h1 id="question">Same Pay Address?</h1>
+<p>Check two copies of a Pay Address before you send.</p></div>
+<button type="button" id="demo">Try a mismatch <span aria-hidden="true">↗</span></button>
+</section>
+<a href="#result" id="jump" hidden></a>
+<div class="workspace" id="workspace" tabindex="-1">
+<section id="addresses" aria-label="Two sources">
+<section id="examples" hidden aria-label="Practice with a sample invoice">
+<div class="row"><span class="kicker">Practice · Synthetic data</span><button id="finish">Exit practice</button></div>
+<h2 id="storyTitle">An invoice from Maya</h2>
+<p id="story"></p>
+<div class="practice-actions"><button id="repair" aria-describedby="story">Try a match</button><a href="#privacy" id="learn">What stays visible?</a></div>
+</section>
+<div id="fields"></div>
+<p id="tip" class="footnote">Paste a Pay Address or a QR image into either field. Never paste a seed phrase, private key or password. Clear all with <kbd>Esc</kbd>.</p>
+</section>
+<section id="result" tabindex="-1" data-state="empty" aria-labelledby="decision">
+<div class="result-top"><span>Comparison</span><span id="progress">0 / 2</span></div>
+<div class="visual"><svg viewBox="0 0 400 150" aria-hidden="true" id="wave"></svg></div>
+<div role="status" aria-atomic="true" id="notice"><h2 id="decision">Ready to compare</h2>
+<p id="explain">Enter the request and a second copy from a trusted channel. Neither address leaves this device.</p></div>
+<div id="boundary">A match checks the text. It cannot verify who owns an address.</div>
+</section>
+</div>
+<details id="privacy">
+<summary>What stays visible with AnomaPay?</summary>
+<div class="guide">
+<section><h2>In the invoice</h2><p>Anyone who can read an invoice may see the name and Pay Address together. AnomaPay can't erase that link. Ask for the second copy privately.</p></section>
+<section><h2>Inside AnomaPay</h2><p>For shielded transfers, a public blockchain observer can't see the amount or the two users' identities. Processing services can still see some transaction metadata.</p></section>
+<section><h2>At the edges</h2><p>When funds enter or leave the shielded pool on BNB Smart Chain, deposit and withdrawal addresses can be visible on-chain. <a href="https://docs.anoma.net/anoma-pay-privacy-guarantees" target="_blank" rel="noreferrer">Read Anoma’s privacy guide ↗</a></p></section>
+</div>
+<fieldset id="quiz">
+<legend>If Maya's two addresses match, what have you learned?</legend>
+<button id="owner" aria-pressed="false">Maya owns the address</button>
+<button id="textOnly" aria-pressed="false">The two copies agree</button>
+<p id="feedback" aria-live="polite" aria-atomic="true"></p>
+</fieldset>
+</details>
+<details id="learning"><summary>Why a second channel matters</summary>
+<div class="guide">
+<section><h2>01 &nbsp; Ask separately</h2><p>Get the full Pay Address from a contact you know, through a second channel you already trust. Copying the same message twice proves nothing.</p></section>
+<section><h2>02 &nbsp; Check every character</h2><p>A Pay Address identifies an AnomaPay recipient. It differs from a wallet address starting with 0x. The Anoma App SDK 2.0.1 checks, decodes and re-encodes both addresses. Other address versions may be unsupported. Two different addresses may both pass this format check. Callsign compares the complete text, including case, with outer spaces removed.</p></section>
+<section><h2>03 &nbsp; Confirm the context</h2><p>Confirm the person, token and network separately. For example, a match doesn't confirm BNB Smart Chain. AnomaPay can shield internal transfers. Names and addresses you share in a chat stay visible to that chat.</p></section>
+</div></details>
+<details><summary>What stays on this device?</summary>
+<p>No wallets, payments, analytics or remote address checks. Use a PNG or JPEG with one QR, up to 6 MB and 12 megapixels. If several codes appear, the reader may pick the wrong one. Use the raw address, not a payment URL. You can also paste text. The app keeps inputs in memory until cleared. Use Clear all before leaving a shared device. Your clipboard, saved images, browser extensions and operating system are separate. Screen readers may read text while you edit.</p>
+</details>
+<footer><span>Independent tool for AnomaPay</span> <a href="./pitch.mp4" target="_blank" rel="noreferrer">Watch the demo ↗</a> <a href="https://docs.anoma.net/sdk-overview" rel="noreferrer" target="_blank">SDK documentation ↗</a></footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

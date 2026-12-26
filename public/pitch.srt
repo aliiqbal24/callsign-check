@@ -1,0 +1,79 @@
+1
+00:00:00,280 --> 00:00:03,855
+Imagine a screen reader reading this entire payment address out loud.
+
+2
+00:00:03,900 --> 00:00:04,800
+Twice.
+
+3
+00:00:05,350 --> 00:00:07,885
+Callsign compares two AnomaPay addresses
+
+4
+00:00:07,930 --> 00:00:09,580
+without reading either one aloud.
+
+5
+00:00:10,350 --> 00:00:11,525
+Start with a request.
+
+6
+00:00:11,570 --> 00:00:13,925
+Then get a second copy from someone you trust,
+
+7
+00:00:13,970 --> 00:00:15,260
+through a different channel.
+
+8
+00:00:16,090 --> 00:00:18,425
+Paste the text, or open a QR image.
+
+9
+00:00:18,470 --> 00:00:20,420
+Everything stays on this device.
+
+10
+00:00:21,090 --> 00:00:23,485
+Both samples pass the SDK format check.
+
+11
+00:00:23,530 --> 00:00:25,525
+But the two addresses are different.
+
+12
+00:00:25,570 --> 00:00:27,015
+Stop and ask why.
+
+13
+00:00:27,710 --> 00:00:29,445
+Let’s check the corrected request.
+
+14
+00:00:29,490 --> 00:00:31,340
+Now every character matches.
+
+15
+00:00:31,790 --> 00:00:33,555
+A match tells you the copies agree.
+
+16
+00:00:33,600 --> 00:00:35,525
+Confirm the person and the token,
+
+17
+00:00:35,570 --> 00:00:36,865
+and check the network,
+
+18
+00:00:36,910 --> 00:00:38,575
+like BNB Smart Chain.
+
+19
+00:00:39,220 --> 00:00:41,205
+No wallet. No transfer.
+
+20
+00:00:41,250 --> 00:00:44,095
+Just a private, accessible check before you pay.
