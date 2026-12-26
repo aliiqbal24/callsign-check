@@ -28,7 +28,13 @@ The corrected invoice produces **Exact match**. The app exposes neither full add
 | Production browser | Zero off-origin requests and zero client errors during the tested flow. Local and session storage remained empty. |
 | Layout | No horizontal document overflow at widths 320, 390, 768 and 1024 CSS pixels during practice |
 
-The axe scans included tags wcag2a, wcag2aa, wcag21a, wcag21aa and wcag22aa. Six states had zero reported violations. The numbers of rules passed in each state were 27 for initial, 24 for manual mismatch, 27 for invalid input, 23 for practice, 23 for high contrast and 24 for the expanded lesson. Rule coverage varies by page state.
+The axe scans included tags wcag2a, wcag2aa, wcag21a, wcag21aa and wcag22aa. Eight states had zero reported violations. The numbers of rules passed in each state were 27 for initial, 24 for manual mismatch, 27 for a rejected multi-code image, 27 for invalid input, 23 for practice, 23 for high contrast, 23 for multiple-code practice and 24 for the expanded lesson. Rule coverage varies by page state.
+
+## What happens when a document contains two codes?
+
+The browser test builds 15 multi-code documents in memory from the same synthetic addresses and a URL. Cases include horizontal and vertical layouts, a rotated JPEG, a duplicate, a three-code page and a QR containing a link. All 15 returned **Multiple QR codes**, without comparing either candidate. Three single-code controls returned the expected match, mismatch and match. A two-file paste was also rejected. The test checks that a previously confirmed match clears when a new image fails.
+
+These are regression tests on fixed synthetic images. They cannot estimate the rate of missed symbols in real photographs. Never rely on the scanner to identify the intended recipient.
 
 ## Manual screen reader checklist
 

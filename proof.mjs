@@ -110,6 +110,151 @@ try {
   assert(
     await p.locator('#result').evaluate((el) => el === document.activeElement),
   )
+  // An image containing both addresses must displace the previous match.
+  await p.locator('#image1').setInputFiles('fixtures/two-codes.png')
+  await state('invalid')
+  const rejected = await p.getByRole('status').ariaSnapshot()
+  assert.match(rejected, /Multiple QR codes/)
+  assert(!rejected.includes(a) && !rejected.includes(b))
+  assert.equal(await p.locator('#key1').inputValue(), '')
+  assert.equal(await p.locator('#image1').inputValue(), '')
+  assert.equal(await p.locator('#progress').textContent(), '1 / 2')
+  await audit('ambiguous image')
+  // Exercise the full importer with generated multi-code documents and
+  // controls. Everything here derives from the three local sample files.
+  const sources = await Promise.all(
+    ['request', 'other', 'url'].map(
+      async (n) =>
+        'data:image/png;base64,' +
+        (await readFile('fixtures/' + n + '.png')).toString('base64'),
+    ),
+  )
+  const fixtures = await p.evaluate(async (srcs) => {
+    const images = await Promise.all(
+      srcs.map(async (s) => {
+        const i = new Image()
+        i.src = s
+        await i.decode()
+        return i
+      }),
+    )
+    const tests = []
+    const build = (name, w, h, codes, format = 'png') => {
+      const c = document.createElement('canvas')
+      c.width = w
+      c.height = h
+      const ctx = c.getContext('2d')
+      ctx.fillStyle = 'white'
+      ctx.fillRect(0, 0, w, h)
+      ctx.imageSmoothingEnabled = false
+      for (const [n, x, y, d, a = 0] of codes) {
+        ctx.save()
+        ctx.translate(x + d / 2, y + d / 2)
+        ctx.rotate((a * Math.PI) / 180)
+        ctx.drawImage(images[n], -d / 2, -d / 2, d, d)
+        ctx.restore()
+      }
+      tests.push([name, codes.length, c.toDataURL('image/' + format, 0.91)])
+    }
+    for (const size of [420, 320, 220, 164]) {
+      build('horizontal-' + size, 1024, 640, [
+        [0, 10, 24, 560],
+        [1, 600, 74, size],
+      ])
+      build('vertical-' + size, 670, 1080, [
+        [1, 30, 550, 500],
+        [0, 90, 24, size],
+      ])
+    }
+    build(
+      'diagonal',
+      1220,
+      1140,
+      [
+        [1, 77, 67, 500, 6],
+        [0, 700, 640, 336, -7],
+      ],
+      'jpeg',
+    )
+    build('same-code', 1120, 615, [
+      [0, 16, 18, 554],
+      [0, 620, 80, 400],
+    ])
+    build('non-address', 1120, 615, [
+      [0, 10, 18, 552],
+      [2, 632, 127, 233],
+    ])
+    build('two-equal', 960, 560, [
+      [0, 0, 80, 440],
+      [1, 500, 80, 440],
+    ])
+    build('three', 960, 1040, [
+      [0, 45, 36, 489],
+      [1, 610, 640, 301],
+      [1, 612, 208, 319],
+    ])
+    build('small-page', 1550, 2020, [
+      [0, 21, 620, 665],
+      [1, 849, 22, 275],
+    ])
+    build('hero', 1024, 640, [
+      [1, 10, 24, 560],
+      [0, 600, 74, 380],
+    ])
+    build('single-png', 640, 640, [[0, 77, 60, 510]])
+    build('single-jpg', 1000, 745, [[1, 249, 127, 514, 9]], 'jpeg')
+    build('single-margin', 1270, 820, [[0, 720, 360, 370]])
+    return tests
+  }, sources)
+
+  for (const [id, count, uri] of fixtures) {
+    const mimeType = uri.split(':')[1].split(';')[0]
+    const buffer = Buffer.from(uri.split(',')[1], 'base64')
+    await p
+      .locator('#image1')
+      .setInputFiles({
+        name: 'doc.' + mimeType.split('/')[1],
+        mimeType,
+        buffer,
+      })
+    await p.waitForFunction(
+      () =>
+        document.querySelector('#message1').textContent !== 'Reading image…',
+    )
+    const expected =
+      count > 1
+        ? 'Multiple QR codes'
+        : id === 'single-jpg'
+          ? 'Addresses differ'
+          : 'Exact match'
+    assert.equal(await p.locator('#decision').textContent(), expected, id)
+  }
+  console.log(
+    '15 multi-code documents rejected, 3 single-code controls compared',
+  )
+  await p.locator('#reset1').click()
+  await p.locator('#key1').evaluate((input) => {
+    const data = new DataTransfer()
+    for (const file of ['one.png', 'two.png'])
+      data.items.add(new File(['dummy'], file, { type: 'image/png' }))
+    input.dispatchEvent(
+      new ClipboardEvent('paste', {
+        clipboardData: data,
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+  })
+  await state('invalid')
+  assert.equal(await p.locator('#decision').textContent(), 'Multiple images')
+  await p.locator('#image1').setInputFiles('fixtures/two-codes.png')
+  await p.getByRole('heading', { name: 'Multiple QR codes' }).waitFor()
+  // The ambiguous state remains if the other field changes.
+  await p.locator('#image0').setInputFiles('fixtures/other.png')
+  await p.waitForFunction(() => document.querySelector('#key0').hidden)
+  await state('invalid')
+  await p.locator('#image1').setInputFiles('fixtures/other.png')
+  await state('same')
   await p.locator('#image1').setInputFiles('fixtures/url.png')
   await p
     .locator('#failure1')
@@ -199,6 +344,15 @@ try {
   await shot('contrast')
   await audit('contrast')
   await p.locator('#contrast').click()
+  await p.locator('#multi').click()
+  await state('invalid')
+  assert.equal(await p.locator('#repair').textContent(), 'Scan one code')
+  assert(await p.locator('#wave').isHidden())
+  assert(await p.locator('#multiPreview').isVisible())
+  await audit('multiple-code practice')
+  await p.keyboard.press('Enter')
+  await state('same')
+  assert(await p.locator('#multiPreview').isHidden())
   await p.locator('#learn').click()
   assert(
     await p

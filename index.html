@@ -29,14 +29,14 @@
 <div class="row"><span class="kicker">Practice · Synthetic data</span><button id="finish">Exit practice</button></div>
 <h2 id="storyTitle">An invoice from Maya</h2>
 <p id="story"></p>
-<div class="practice-actions"><button id="repair" aria-describedby="story">Try a match</button><a href="#privacy" id="learn">What stays visible?</a></div>
+<div class="practice-actions"><button id="repair" aria-describedby="story">Try a match</button><button id="multi" hidden>Try two QR codes</button><a href="#privacy" id="learn">What stays visible?</a></div>
 </section>
 <div id="fields"></div>
-<p id="tip" class="footnote">Paste a Pay Address or a QR image into either field. Never paste a seed phrase, private key or password. Clear all with <kbd>Esc</kbd>.</p>
+<p id="tip" class="footnote">Paste a Pay Address or an image with a single QR code. Never paste a seed phrase, private key or password. Clear all with <kbd>Esc</kbd>.</p>
 </section>
 <section id="result" tabindex="-1" data-state="empty" aria-labelledby="decision">
 <div class="result-top"><span>Comparison</span><span id="progress">0 / 2</span></div>
-<div class="visual"><svg viewBox="0 0 400 150" aria-hidden="true" id="wave"></svg></div>
+<div class="visual"><img id="multiPreview" hidden alt="Practice image with two different synthetic QR codes. Never pay either sample."><svg viewBox="0 0 400 150" aria-hidden="true" id="wave"></svg></div>
 <div role="status" aria-atomic="true" id="notice"><h2 id="decision">Ready to compare</h2>
 <p id="explain">Enter the request and a second copy from a trusted channel. Neither address leaves this device.</p></div>
 <div id="boundary">A match checks the text. It cannot verify who owns an address.</div>
@@ -63,7 +63,7 @@
 <section><h2>03 &nbsp; Confirm the context</h2><p>Confirm the person, token and network separately. For example, a match doesn't confirm BNB Smart Chain. AnomaPay can shield internal transfers. Names and addresses you share in a chat stay visible to that chat.</p></section>
 </div></details>
 <details><summary>What stays on this device?</summary>
-<p>No wallets, payments, analytics or remote address checks. Use a PNG or JPEG with one QR, up to 6 MB and 12 megapixels. If several codes appear, the reader may pick the wrong one. Use the raw address, not a payment URL. You can also paste text. The app keeps inputs in memory until cleared. Use Clear all before leaving a shared device. Your clipboard, saved images, browser extensions and operating system are separate. Screen readers may read text while you edit.</p>
+<p>No wallets, payments, analytics or remote address checks. Use a PNG or JPEG with one QR, up to 6 MB and 12 megapixels. The reader rejects an image if it detects a second code. Small, damaged or overlapping codes can be missed. If unsure, ask for a new copy as text. Use the raw address, not a payment URL. You can also paste text. The app keeps inputs in memory until cleared. Use Clear all before leaving a shared device. Your clipboard, saved images, browser extensions and operating system are separate. Screen readers may read text while you edit.</p>
 </details>
 <footer><span>Independent tool for AnomaPay</span> <a href="./pitch.mp4" target="_blank" rel="noreferrer">Watch the demo ↗</a> <a href="https://docs.anoma.net/sdk-overview" rel="noreferrer" target="_blank">SDK documentation ↗</a></footer>
 </main>

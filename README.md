@@ -12,11 +12,14 @@ Built for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Pr
 
 1. Choose **Try a mismatch**. An invoice arrives by email. Maya also sends her QR in your usual chat. The first 91 characters of the invoice and QR agree. Character 92 differs. Callsign reports **Addresses differ**.
 2. Press Enter on **Try a match** to replace the invoice with a corrected one. The original QR stays in place. The status changes to **Exact match**.
-3. Open **What stays visible?** to learn who can still see the invoice, how AnomaPay shields an internal transfer, and what a match can tell you. Answer the question at the end.
-4. Press Escape. Both copies clear and focus returns to the first input.
-5. For a manual test, paste the first line of [synthetic.txt](fixtures/synthetic.txt) into Payment request. Open [other.png](fixtures/other.png) in the Trusted copy field. Then replace it with [request.png](fixtures/request.png). The first comparison should disagree, the second should agree.
+3. Choose **Try two QR codes**. One code matches Maya’s message, the other does not. The whole invoice is rejected. Choose **Scan one code** to recover.
+4. Open **What stays visible?** to learn who can still see the invoice, how AnomaPay shields an internal transfer, and what a match can tell you. Answer the question at the end.
+5. Press Escape. Both copies clear and focus returns to the first input.
+6. For a manual test, paste the first line of [synthetic.txt](fixtures/synthetic.txt) into Payment request. Open [other.png](fixtures/other.png) in the Trusted copy field. Then replace it with [request.png](fixtures/request.png). The first comparison should disagree, the second should agree.
 
 Practice uses the same local QR reader and SDK as manual entry. It disables manual changes while the samples are present. Exit practice before trying your own inputs. All fixtures are artificial byte patterns encoded for format demonstrations. Never pay a fixture. Use a single image containing one raw Pay Address. Payment links and public EVM addresses are rejected.
+
+**One code per image.** The reader hides the decoded symbol in a temporary canvas and scans again. If it finds another symbol, even a duplicate or a link, the image is rejected. When the full scan fails, the reader may use separate halves to explain a rejection. It never accepts a result from a partial scan. Small, damaged, overlapping or poorly resolved symbols may still escape detection. If the original is ambiguous, ask your contact for a single image or the address as text through a separate trusted channel.
 
 ## How it works
 
@@ -45,7 +48,7 @@ Open the local URL printed by Vite. For the interactive checks, set CHROME_PATH 
 npm run verify
 ```
 
-See [the test report and manual screen reader checklist](EVIDENCE.md). The checks run on the production build, including the invoice exercise, local text and image paste, delayed QR cancellation and six automated accessibility scans. Automated checks cannot establish full accessibility. Testing with screen reader users remains important.
+See [the test report and manual screen reader checklist](EVIDENCE.md). The checks run on the production build, including the invoice exercise, local text and image paste, delayed QR cancellation and 18 synthetic document tests and eight automated accessibility scans. Automated checks cannot establish full accessibility. Testing with screen reader users remains important.
 
 ## Files
 

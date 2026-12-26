@@ -2,13 +2,15 @@ import '@fontsource-variable/manrope'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import './screen.css'
 import { compare, sample } from './check.js'
-import { fixtureImage, readAddress } from './qr.js'
+import { AmbiguousImage, fixtureImage, readAddress } from './qr.js'
+import twoQR from '../fixtures/two-codes.png?inline'
 import mayaQR from '../fixtures/other.png?inline'
 
 const $ = (id) => document.getElementById(id)
 const data = ['', '']
 const versions = [0, 0]
 const reading = [false, false]
+const rejected = [null, null]
 const help = [
   'Use the address you were asked to pay.',
   'Get this copy through a different channel.',
@@ -75,33 +77,68 @@ function bars(state) {
   $('wave').innerHTML = lines
 }
 function draw() {
-  const { pair, state } = compare(...data)
+  const comparison = compare(...data)
+  const pair = comparison.pair
+  const problem = rejected.findIndex(Boolean)
+  const state = problem < 0 ? comparison.state : 'invalid'
+  const practice = !$('examples').hidden
+  const twoCodes =
+    practice && problem === 0 && rejected[0].title === 'Multiple QR codes'
+  $('multi').hidden = !practice || state !== 'same' || reading.some(Boolean)
+  $('multiPreview').hidden = !twoCodes
+  $('wave').toggleAttribute('hidden', twoCodes)
+  if (twoCodes) {
+    $('storyTitle').textContent = 'Two codes on one invoice'
+    $('story').textContent =
+      'One code agrees with Maya’s chat. The other does not. Callsign rejects the entire image instead of choosing one. Ask Maya for a single code through a trusted channel.'
+    $('repair').textContent = 'Scan one code'
+  }
+  if (practice && problem === 0 && !twoCodes) {
+    $('storyTitle').textContent = 'Could not read the sample'
+    $('story').textContent =
+      'Ask for a single code or the original text whenever an image is unclear.'
+    $('repair').textContent = 'Scan one code'
+  }
   pair.forEach((item, i) => {
     const box = $('box' + i),
       key = $('key' + i),
       message = $('message' + i)
-    box.dataset.status = item.status
-    key.setAttribute('aria-invalid', String(item.status === 'invalid'))
-    message.textContent = reading[i] ? 'Reading image…' : item.message
+    box.dataset.status = rejected[i] ? 'invalid' : item.status
+    key.setAttribute(
+      'aria-invalid',
+      String(Boolean(rejected[i]) || item.status === 'invalid'),
+    )
+    message.textContent = reading[i]
+      ? 'Reading image…'
+      : rejected[i]?.message || item.message
     $('help' + i).textContent = $('examples').hidden
       ? help[i]
       : i
         ? 'Usual chat · QR image from Maya'
-        : 'Invoice email · Text'
+        : twoCodes
+          ? 'Invoice email · QR image'
+          : 'Invoice email · Text'
     $('upload' + i).disabled = !$('examples').hidden
-    $('mask' + i).hidden = item.status !== 'valid'
-    key.hidden = item.status === 'valid'
+    $('mask' + i).firstElementChild.hidden = item.status !== 'valid'
+    key.hidden = practice || item.status === 'valid'
+    $('mask' + i).hidden = !key.hidden
     if (key.hidden) key.value = ''
     $('upload' + i).setAttribute('aria-label', 'Open QR image for ' + labels[i])
     $('meta' + i).textContent =
-      item.status === 'valid' ? item.value.length + ' characters · Hidden' : ''
-    $('reset' + i).hidden = (!data[i] && !reading[i]) || !$('examples').hidden
+      item.status === 'valid'
+        ? item.value.length + ' characters · Hidden'
+        : rejected[i]
+          ? 'Image rejected'
+          : 'Reading image…'
+    $('reset' + i).hidden =
+      (!data[i] && !reading[i] && !rejected[i]) || !$('examples').hidden
   })
   $('progress').textContent =
     pair.filter((v) => v.status === 'valid').length + ' / 2'
   $('result').dataset.state = state
   $('demo').hidden = !$('examples').hidden
-  $('demo').disabled = data.some(Boolean) || reading.some(Boolean)
+  $('demo').disabled =
+    data.some(Boolean) || reading.some(Boolean) || rejected.some(Boolean)
   let [title, detail] = statuses[state]
   if (state === 'invalid')
     detail = pair
@@ -110,6 +147,12 @@ function draw() {
       )
       .filter(Boolean)
       .join(' ')
+  if (problem >= 0) {
+    title = rejected[problem].title
+    detail =
+      labels[problem] +
+      ' rejected. Ask for one QR image or the full Pay Address as text.'
+  }
   if (state === 'partial')
     detail =
       labels[data[0] ? 0 : 1] +
@@ -141,6 +184,7 @@ function draw() {
 function reset(i) {
   versions[i]++
   reading[i] = false
+  rejected[i] = null
   $('key' + i).value = data[i] = ''
   $('image' + i).value = ''
   $('failure' + i).textContent = ''
@@ -157,13 +201,15 @@ function clear() {
 function set(i, value) {
   versions[i]++
   reading[i] = false
+  rejected[i] = null
   data[i] = value.trim()
   $('key' + i).value = data[i]
   $('failure' + i).textContent = ''
   draw()
 }
 async function demo() {
-  if (data.some(Boolean) || reading.some(Boolean)) return
+  if (data.some(Boolean) || reading.some(Boolean) || rejected.some(Boolean))
+    return
   const [version, secondVersion] = versions
   reading[0] = true
   draw()
@@ -211,8 +257,8 @@ function nextField(i) {
   if (next.hidden) $('result').focus()
   else next.focus()
 }
-async function readFile(i, file) {
-  if (!file || !$('examples').hidden) return
+async function readFile(i, file, sampleImage = false) {
+  if (!file || (!$('examples').hidden && !sampleImage)) return
   reset(i)
   reading[i] = true
   draw()
@@ -222,18 +268,34 @@ async function readFile(i, file) {
     const raw = await readAddress(file, () => version !== versions[i])
     if (raw && version === versions[i]) {
       set(i, raw)
-      if (document.activeElement === origin) nextField(i)
+      if (sampleImage) {
+        $('repair').textContent =
+          compare(...data).state === 'same' ? 'Try a mismatch' : 'Try a match'
+        $('repair').focus()
+      } else if (document.activeElement === origin) {
+        nextField(i)
+      }
     }
   } catch (ex) {
-    if (version === versions[i])
+    if (version !== versions[i]) return
+    if (ex instanceof AmbiguousImage) {
+      rejected[i] = ex
+    } else {
       $('failure' + i).textContent =
         ex.name === 'Error'
           ? ex.message
           : 'Unable to read this image. Try another.'
+    }
   } finally {
     if (version === versions[i]) {
       reading[i] = false
+      $('image' + i).value = ''
       draw()
+      if (sampleImage && rejected[i]) {
+        $('repair').focus()
+        if (matchMedia('(max-width: 780px)').matches)
+          $('jump').scrollIntoView({ block: 'start' })
+      }
     }
   }
 }
@@ -261,6 +323,15 @@ labels.forEach((label, i) => {
     const file = event.clipboardData.files[0]
     if (file) {
       event.preventDefault()
+      if (event.clipboardData.files.length > 1) {
+        reset(i)
+        rejected[i] = new AmbiguousImage(
+          'Multiple images',
+          'Paste just one image at a time.',
+        )
+        draw()
+        return
+      }
       readFile(i, file)
       return
     }
@@ -293,7 +364,11 @@ window.addEventListener('keydown', (e) => {
 })
 window.addEventListener('pagehide', clear)
 $('demo').onclick = demo
+$('multiPreview').src = twoQR
+$('multi').onclick = () => readFile(0, fixtureImage(twoQR), true)
 $('repair').onclick = () => {
+  if (reading.some(Boolean)) return
+  if (rejected[0]) return readFile(0, fixtureImage(mayaQR), true)
   const aligned = compare(...data).state !== 'same'
   $('repair').textContent = aligned ? 'Try a mismatch' : 'Try a match'
   set(0, aligned ? data[1] : sample(0))

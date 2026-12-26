@@ -713,3 +713,7 @@ summary,
     font-size: 0.82rem;
   }
 }
+
+#multiPreview { display: block; max-height: 142px; width: auto; max-width: 100%; border-radius: 9px; margin: auto; }
+#multi { color: var(--blue); background: white; border-color: var(--blue); }
+#multi:hover { background: var(--blue); color: white; }
